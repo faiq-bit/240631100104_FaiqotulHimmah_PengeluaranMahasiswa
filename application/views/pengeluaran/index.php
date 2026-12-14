@@ -5,20 +5,43 @@
   </a>
 </div>
 
-<!-- Pencarian & filter bulan -->
-<form method="get" class="row g-2 mb-3">
-  <div class="col-md-5">
+<?php
+// Tanggal untuk tombol cepat
+$hari_ini     = date('Y-m-d');
+$awal_minggu  = date('Y-m-d', strtotime('monday this week'));
+$awal_bulan   = date('Y-m-01');
+?>
+
+<!-- Pencarian & filter rentang tanggal -->
+<form method="get" class="row g-2 mb-2">
+  <div class="col-md-4">
     <input name="q" class="form-control" placeholder="Cari keterangan / kategori"
            value="<?= html_escape($q) ?>">
   </div>
-  <div class="col-md-3">
-    <input type="month" name="bulan" class="form-control" value="<?= html_escape($bulan) ?>">
+  <div class="col-6 col-md-2">
+    <input type="date" name="dari" class="form-control" title="Dari tanggal"
+           value="<?= html_escape($dari) ?>">
+  </div>
+  <div class="col-6 col-md-2">
+    <input type="date" name="sampai" class="form-control" title="Sampai tanggal"
+           value="<?= html_escape($sampai) ?>">
   </div>
   <div class="col-md-4 d-flex gap-2">
     <button class="btn btn-primary"><i class="bi bi-search"></i> Cari</button>
     <a href="<?= site_url('pengeluaran') ?>" class="btn btn-outline-secondary">Reset</a>
   </div>
 </form>
+
+<!-- Tombol cepat: hari ini / minggu ini / bulan ini -->
+<div class="d-flex flex-wrap gap-2 mb-3 small">
+  <span class="text-muted align-self-center">Cepat:</span>
+  <a class="btn btn-sm btn-outline-success"
+     href="<?= site_url('pengeluaran?dari=' . $hari_ini . '&sampai=' . $hari_ini) ?>">Hari ini</a>
+  <a class="btn btn-sm btn-outline-success"
+     href="<?= site_url('pengeluaran?dari=' . $awal_minggu . '&sampai=' . $hari_ini) ?>">Minggu ini</a>
+  <a class="btn btn-sm btn-outline-success"
+     href="<?= site_url('pengeluaran?dari=' . $awal_bulan . '&sampai=' . $hari_ini) ?>">Bulan ini</a>
+</div>
 
 <div class="card border-0 shadow-sm">
   <div class="table-responsive">

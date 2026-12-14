@@ -43,7 +43,7 @@ $id = $p->id_pengeluaran ?? '';
 
           <div class="mb-4">
             <label class="form-label">Nominal (Rp) <span class="text-danger">*</span></label>
-            <input type="number" name="nominal" min="1" placeholder="contoh: 15000"
+            <input type="number" name="nominal" min="1" max="100000000" placeholder="contoh: 15000"
                    class="form-control <?= form_error('nominal') ? 'is-invalid' : '' ?>"
                    value="<?= set_value('nominal', $p->nominal ?? '') ?>">
             <?= form_error('nominal', '<div class="invalid-feedback">', '</div>') ?>

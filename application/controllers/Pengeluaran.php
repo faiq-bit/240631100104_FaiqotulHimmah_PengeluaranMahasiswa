@@ -18,15 +18,22 @@ class Pengeluaran extends CI_Controller {
     $this->load->model('Pengeluaran_model');
   }
 
-  // READ: tampilkan daftar pengeluaran (+ pencarian & filter bulan)
+  // READ: tampilkan daftar pengeluaran (+ pencarian & filter rentang tanggal)
   public function index() {
-    $q     = $this->input->get('q', TRUE);
-    $bulan = $this->input->get('bulan', TRUE);
+    $q      = $this->input->get('q', TRUE);
+    $dari   = $this->input->get('dari', TRUE);
+    $sampai = $this->input->get('sampai', TRUE);
+
+    // Kalau tanggal terbalik (dari > sampai), tukar supaya tetap benar
+    if ($dari && $sampai && $dari > $sampai) {
+      list($dari, $sampai) = [$sampai, $dari];
+    }
 
     $data['judul']       = 'Data Pengeluaran';
     $data['q']           = $q;
-    $data['bulan']       = $bulan;
-    $data['pengeluaran'] = $this->Pengeluaran_model->get_all($q, $bulan);
+    $data['dari']        = $dari;
+    $data['sampai']      = $sampai;
+    $data['pengeluaran'] = $this->Pengeluaran_model->get_all($q, $dari, $sampai);
 
     $this->load->view('templates/header', $data);
     $this->load->view('pengeluaran/index', $data);
@@ -53,10 +60,11 @@ class Pengeluaran extends CI_Controller {
     $this->form_validation->set_rules('tanggal', 'Tanggal', 'required|callback_cek_tanggal');
     $this->form_validation->set_rules('kategori', 'Kategori', 'required');
     $this->form_validation->set_rules('keterangan', 'Keterangan', 'required|trim');
-    $this->form_validation->set_rules('nominal', 'Nominal', 'required|integer|greater_than[0]');
+    $this->form_validation->set_rules('nominal', 'Nominal', 'required|integer|greater_than[0]|less_than_equal_to[100000000]');
     $this->form_validation->set_message('required', '{field} wajib diisi.');
     $this->form_validation->set_message('integer', '{field} harus berupa angka.');
     $this->form_validation->set_message('greater_than', '{field} harus lebih dari 0.');
+    $this->form_validation->set_message('less_than_equal_to', '{field} maksimal Rp 100.000.000.');
 
     if ($this->form_validation->run() === FALSE) {
       // Gagal validasi -> tampilkan form lagi dengan pesan error & isian sebelumnya

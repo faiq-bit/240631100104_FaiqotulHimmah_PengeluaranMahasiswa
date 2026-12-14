@@ -8,18 +8,17 @@ class Pengeluaran_model extends CI_Model {
 
   private $tabel = 'pengeluaran';
 
-  // READ: ambil semua data (bisa dicari dengan kata kunci $q dan difilter per bulan)
-  public function get_all($q = NULL, $bulan = NULL) {
+  // READ: ambil semua data (bisa dicari dengan kata kunci $q
+  // dan difilter berdasarkan rentang tanggal $dari - $sampai)
+  public function get_all($q = NULL, $dari = NULL, $sampai = NULL) {
     if ($q) {
       $this->db->group_start()
                ->like('keterangan', $q)
                ->or_like('kategori', $q)
                ->group_end();
     }
-    if ($bulan) { // format $bulan: 2026-12
-      $this->db->where('tanggal >=', $bulan . '-01');
-      $this->db->where('tanggal <=', date('Y-m-t', strtotime($bulan . '-01')));
-    }
+    if ($dari)   $this->db->where('tanggal >=', $dari);    // mulai tanggal
+    if ($sampai) $this->db->where('tanggal <=', $sampai);  // sampai tanggal
     $this->db->order_by('tanggal', 'DESC');
     return $this->db->get($this->tabel)->result();
   }
