@@ -11,9 +11,9 @@ Aplikasi web sederhana untuk mencatat pengeluaran harian mahasiswa (tanggal, kat
 - Halaman utama (dashboard): total pengeluaran, pengeluaran bulan ini, jumlah transaksi, rekap per kategori, dan transaksi terakhir
 - Daftar pengeluaran dari database MySQL, dengan total di bagian bawah tabel
 - Tambah, edit, dan hapus data (CRUD), dengan konfirmasi sebelum menghapus
-- Validasi: semua kolom wajib diisi, nominal harus angka > 0
+- Validasi: semua kolom wajib diisi, nominal Rp 1 – Rp 100.000.000, tanggal tidak boleh melebihi hari ini
 - Pesan sukses setelah data ditambah, diubah, atau dihapus
-- Pencarian (keterangan/kategori) dan filter per bulan
+- Pencarian (keterangan/kategori) dan filter rentang tanggal, dengan tombol cepat Hari ini / Minggu ini / Bulan ini
 - Tampilan responsif (laptop & HP) dengan Bootstrap
 
 ## Kebutuhan

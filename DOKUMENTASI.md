@@ -19,9 +19,9 @@ Banyak mahasiswa, terutama yang tinggal di kos, sering merasa uang bulanan cepat
 | Tambah data | Form tanggal, kategori (dropdown), keterangan, nominal |
 | Edit data | Form terisi data lama, bisa diubah lalu disimpan |
 | Hapus data | Ada konfirmasi "Yakin ingin menghapus data ini?" |
-| Validasi | Kolom wajib tidak boleh kosong; nominal harus angka > 0 |
+| Validasi | Kolom wajib tidak boleh kosong; nominal Rp 1 – Rp 100.000.000; tanggal tidak boleh melebihi hari ini |
 | Pesan sukses | Muncul setelah tambah, ubah, hapus |
-| Pencarian & filter | Cari keterangan/kategori, filter per bulan |
+| Pencarian & filter | Cari keterangan/kategori, filter rentang tanggal + tombol cepat Hari ini / Minggu ini / Bulan ini |
 | Responsif | Bootstrap 5, nyaman di laptop dan HP |
 
 ## 4. Struktur Tabel
@@ -52,14 +52,27 @@ Tabel: `admin` (untuk login)
 4. Data dikirim ke **View** (`views/pengeluaran/...`) dan ditampilkan dengan Bootstrap.
 
 ## 6. Tangkapan Layar
-_(Tempel screenshot dari laptop sendiri)_
 
-1. Halaman login (+ pesan saat password salah)
-2. Halaman utama
-3. Daftar data
-4. Form tambah
-5. Validasi saat form kosong
-6. Pesan berhasil ditambahkan
-7. Form edit + pesan berhasil diubah
-8. Konfirmasi hapus + pesan berhasil dihapus
-9. Tampilan di layar HP (Inspect → mode responsif)
+**1. Halaman login**
+![Login](Screenshot/login.png)
+
+**2. Halaman utama (dashboard)**
+![Beranda](Screenshot/beranda.png)
+
+**3. Daftar data pengeluaran**
+![Data](Screenshot/data.png)
+
+**4. Form tambah**
+![Tambah](Screenshot/tambah.png)
+
+**5. Validasi saat form kosong**
+![Validasi](Screenshot/validasi.png)
+
+**6. Pesan berhasil ditambahkan**
+![Berhasil](Screenshot/berhasil.png)
+
+**7. Form edit**
+![Edit](Screenshot/edit.png)
+
+**8. Konfirmasi hapus**
+![Hapus](Screenshot/hapus.png)
